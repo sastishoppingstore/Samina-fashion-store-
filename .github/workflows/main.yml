@@ -1,0 +1,19 @@
+name: Build and Publish Samina Fashion
+on: [push]
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v3
+        with:
+          dotnet-version: 8.0.x
+      - name: Restore and Publish
+        run: dotnet publish -c Release -r win-x86 --self-contained true -o ./deploy
+      - name: Upload Artifact
+        uses: actions/upload-artifact@v3
+        with:
+          name: Samina_Fashion_Deploy_Zip
+          path: ./deploy
+
